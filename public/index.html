@@ -1916,6 +1916,55 @@ $: ar(
           <button class="code-card-toggle" type="button" aria-expanded="false">すべて表示</button>
           <a class="nc2-watch" href="https://www.youtube.com/watch?v=5esDxTsYtBM" target="_blank" rel="noopener noreferrer">この曲を動画で見る ↗</a>
         </article>
+        <article class="code-card">
+          <header class="code-card-head">
+            <span class="code-card-meta">Today's Strudel #5 トランス · BPM 138/4 · f:minor</span>
+            <button class="code-card-copy" type="button" aria-label="コードをコピー">コピー</button>
+          </header>
+          <pre class="work-code"><code>// Today's Strudel #5｜プログラミングだけでトランス作ってみた
+// トランス × 小室進行（VIm-IV-V-I）
+setcpm(138/4)
+const key = "f:minor"
+const prog = "&lt;0 5 6 2&gt;"
+all(x =&gt; x.pianoroll())
+
+$GATE: n("0,2,4,8".add(prog).mod(7)).scale(key)
+  .s("supersaw").gain(.3).orbit(2).color("cyan")
+  .struct("x x - x x - x x - x x - x - x x")
+  .unison(5).detune(.25).spread(.8).clip(.8).room(.4)
+  .lpf(sine.range(700, 3500).slow(8))
+
+$KICK: s("bd*4").bank("RolandTR909").color("white")
+  .duckorbit(2).duckattack(.18).duckdepth(.8).gain(.48)
+
+$BASS: n("[- 0 0 0]*4".add(prog)).scale(key).trans(-24)
+  .s("sawtooth").lpf(300).clip(.7)
+  .gain(.51).color("magenta")
+  .lpenv(2.5).lpd(.08).ftype("24db")
+
+$CLAP: s("- cp - cp").bank("RolandTR909")
+  .room(.2).gain(.27).color("orange")
+$OPENHAT: s("[- oh]*4").bank("RolandTR909")
+  .clip(.6).gain(.21).color("yellow")
+$HAT: s("hh*16").bank("RolandTR909")
+  .velocity("[.4 .2 .7 .3]*4").gain(.18).color("yellow")
+$FILL: s("&lt;- - - [- - - sd*4]&gt;").bank("RolandTR909")
+  .velocity("[.4 .6 .8 1]*4").gain(.24).color("orange")
+
+$LEAD: n(`&lt;
+  [4@3 3@3 2@2] [4@3 3@3 2@2]
+  [3@3 4@3 6@2] [8@3 6@3 4@2]
+  [4@3 3@3 2@2] [4@3 3@3 2@2]
+  [3@3 4@3 6@2] [9@3 8@3 6@2]
+&gt;`).scale(key).trans(12)
+  .s("sawtooth").lpf(3000).release(.15)
+  .gain(.23).color("lime")
+  .vib(5).vibmod(.1).lpenv(1).lpd(.2)
+  .echo(3, 3/16, .45).room(.5).gain(.23)</code></pre>
+          <div class="code-card-fade" aria-hidden="true"></div>
+          <button class="code-card-toggle" type="button" aria-expanded="false">すべて表示</button>
+          <a class="nc2-watch" href="https://www.youtube.com/shorts/BGw__bsFUKA" target="_blank" rel="noopener noreferrer">この曲を動画で見る ↗</a>
+        </article>
       </div><!-- /code-cards-grid -->
 
       <div class="video-link-list" aria-label="実在動画">
