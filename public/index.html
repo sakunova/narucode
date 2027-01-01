@@ -1965,6 +1965,60 @@ $LEAD: n(`&lt;
           <button class="code-card-toggle" type="button" aria-expanded="false">すべて表示</button>
           <a class="nc2-watch" href="https://www.youtube.com/shorts/BGw__bsFUKA" target="_blank" rel="noopener noreferrer">この曲を動画で見る ↗</a>
         </article>
+
+        <article class="code-card">
+          <header class="code-card-head">
+            <span class="code-card-meta">Today's Strudel #6 アシッドトランス · BPM 134/4 · c:minor</span>
+            <button class="code-card-copy" type="button" aria-label="コードをコピー">コピー</button>
+          </header>
+          <pre class="work-code"><code>// Today's Strudel #6｜プログラミングだけでアシッドトランス作ってみた
+// アシッドトランス × 丸サ系進行
+setcpm(134/4)
+const key = "c:minor"
+const prog = "&lt;5 4 0 2&gt;"
+all(x =&gt; x.pianoroll())
+
+$ACID: n("[0 0 7 0 4 0 7 2]*2".add(prog)).scale(key)
+  .s("sawtooth").clip(.8).gain(.3).color("cyan")
+  .ftype("ladder")
+  .lpf(sine.range(250, 1100).slow(8))
+  .lpenv(2.5).lpd(.12).lpq(9)
+
+$KICK: s("sbd*4").color("white")
+  .decay(.35).pdecay(.2).penv(36)
+  .duckorbit(2).duckattack(.16).duckdepth(.8).gain(.5)
+
+$BASS: n("[- 0]*4".add(prog)).scale(key).trans(-12)
+  .s("triangle").clip(.8).gain(.4).color("magenta")
+
+$PAD: n("0,2,4,6".add(prog).mod(7)).scale(key)
+  .s("sawtooth").attack(.1).release(.3)
+  .lpf(1300).phaser(.5).phaserdepth(.6)
+  .room(.6).gain(.17).orbit(2).color("violet")
+
+$CLAP: s("- cp - cp").bank("RolandTR909")
+  .hpf(700).room(.3).gain(.2).color("orange")
+$OPENHAT: s("[- oh]*4").bank("RolandTR909")
+  .hpf(5000).clip(.4).gain(.18).color("yellow")
+$HAT: s("hh*16").bank("RolandTR909").hpf(7000)
+  .velocity("[.3 .2 .8 .3]*4").gain(.17).color("yellow")
+$RIM: s("&lt;- - - [- - rim rim - rim - rim]&gt;")
+  .bank("RolandTR909").delay(.3).gain(.16).color("orange")
+
+$LEAD: n(`&lt;
+  [-@2 4@2 6@3 4@3 2@6] [-@2 4@2 6@3 4@3 1@6]
+  [-@2 4@2 6@3 7@3 9@6] [-@2 9@2 8@3 6@3 4@6]
+  [-@2 4@2 6@3 4@3 2@6] [-@2 4@2 6@3 4@3 1@6]
+  [-@2 4@2 6@3 7@3 9@6] [-@2 9@2 8@3 9@3 11@6]
+&gt;`).scale(key).trans(12)
+  .s("sqr").lpf(2500).gain(.2).color("lime")
+  .lpenv(1.5).lpd(.2).clip(.9).release(.1)
+  .delay(.25).delaytime(3/16).room(.35)
+</code></pre>
+          <div class="code-card-fade" aria-hidden="true"></div>
+          <button class="code-card-toggle" type="button" aria-expanded="false">すべて表示</button>
+          <a class="nc2-watch" href="https://www.youtube.com/shorts/NZuONvoARnU" target="_blank" rel="noopener noreferrer">この曲を動画で見る ↗</a>
+        </article>
       </div><!-- /code-cards-grid -->
 
       <div class="video-link-list" aria-label="実在動画">
